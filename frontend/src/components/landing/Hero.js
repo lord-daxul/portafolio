@@ -15,13 +15,13 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#0b1020]"
+      className="relative min-h-screen flex items-center overflow-hidden"
     >
       <div className="absolute inset-0 grid-bg opacity-40" />
       <div className="absolute inset-0 hero-glow" />
 
-      <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-cyan-500/5 dark-mode-glow rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-indigo-500/5 dark-mode-glow rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -34,8 +34,8 @@ export default function Hero() {
               animate="show"
               className="inline-flex items-center gap-2"
             >
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-cyan-400 uppercase">
+              <span className="w-2 h-2 rounded-full bg-cyan-400 accent-dot animate-pulse" />
+              <span className="text-xs font-semibold tracking-[0.2em] text-cyan-400 accent-text uppercase">
                 Desarrollador Full-Stack
               </span>
             </motion.div>
@@ -68,7 +68,7 @@ export default function Hero() {
               variants={fadeUp}
               initial="hidden"
               animate="show"
-              className="border-l-2 border-cyan-400 pl-4 text-white/50 italic text-sm"
+              className="border-l-2 border-cyan-400 accent-border pl-4 text-white/50 italic text-sm"
             >
               "Siempre aprendiendo, siempre construyendo."
             </motion.blockquote>

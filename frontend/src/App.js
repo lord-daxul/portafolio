@@ -83,7 +83,7 @@ function App() {
   }
 
   return (
-    <div className={darkMode ? 'bg-[#0b1020]' : 'bg-gray-50'}>
+    <div className={darkMode ? 'bg-[#0b1020]' : 'bg-[#F8FAFC]'}>
       <Header
         darkMode={darkMode}
         toggleDarkMode={() => setDarkMode(!darkMode)}

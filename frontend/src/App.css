@@ -10,20 +10,6 @@
   body {
     @apply bg-[#0b1020] text-white;
   }
-  body.light {
-    @apply bg-[#F8FAFC] text-[#0F172A];
-  }
-  body.light .text-white\/50,
-  body.light .text-white\/40,
-  body.light .text-white\/30,
-  body.light .text-white\/25,
-  body.light .text-white\/60,
-  body.light .text-white\/70 {
-    color: #475569;
-  }
-  body.light .text-white {
-    color: #0F172A;
-  }
 }
 
 @layer components {
@@ -43,16 +29,9 @@
            border border-white/20 text-white hover:border-cyan-400 hover:text-cyan-400
            transition-all duration-300 hover:-translate-y-0.5;
   }
-  body.light .btn-outline {
-    @apply border-[#CBD5E1] text-[#475569] hover:border-[#2563EB] hover:text-[#2563EB];
-  }
   .card-dark {
     @apply bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm
            hover:border-cyan-400/40 transition-all duration-300;
-  }
-  body.light .card-dark {
-    @apply bg-white border border-[#E2E8F0] rounded-2xl shadow-sm
-           hover:shadow-md hover:border-[#2563EB]/40 transition-all duration-300;
   }
   .tag {
     @apply text-xs font-medium px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20;
@@ -79,180 +58,243 @@
                     linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
   background-size: 50px 50px;
 }
+
+/* ── MODO CLARO: overrides con mayor prioridad (después de utilities) ── */
+
+body.light {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
 body.light .grid-bg {
   background-image: linear-gradient(#E2E8F0 1px, transparent 1px),
-                    linear-gradient(90deg, #E2E8F0 1px, transparent 1px);
+                    linear-gradient(90deg, #E2E8F0 1px, transparent 1px) !important;
+  opacity: 0.15 !important;
 }
 
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
+body.light .card-dark {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+body.light .card-dark:hover {
+  box-shadow: 0 4px 12px rgba(37,99,235,0.08) !important;
+  border-color: rgba(37,99,235,0.4) !important;
 }
 
-.navbar h1 {
-  color: white;
-  font-size: 1.5rem;
+body.light .btn-outline {
+  border-color: #CBD5E1 !important;
+  color: #475569 !important;
+}
+body.light .btn-outline:hover {
+  border-color: #2563EB !important;
+  color: #2563EB !important;
 }
 
-.btn-logout {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid white;
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s;
+/* Texto: en modo claro las utilidades text-white/* deben volverse oscuras */
+body.light [class*="text-white"] {
+  color: #0F172A !important;
+}
+body.light [class*="text-white/50"],
+body.light [class*="text-white/40"],
+body.light [class*="text-white/30"],
+body.light [class*="text-white/25"],
+body.light [class*="text-white/60"],
+body.light [class*="text-white/70"] {
+  color: #475569 !important;
 }
 
-.btn-logout:hover {
-  background: rgba(255, 255, 255, 0.3);
+/* El botón btn-primary debe seguir siendo blanco en ambos modos */
+body.light .btn-primary,
+body.light .btn-primary * {
+  color: #FFFFFF !important;
 }
 
-.container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: calc(100vh - 80px);
-  padding: 2rem;
+/* Tag en modo claro */
+body.light .tag {
+  background-color: rgba(37,99,235,0.08) !important;
+  color: #2563EB !important;
+  border-color: rgba(37,99,235,0.2) !important;
 }
 
-.card {
-  background: white;
-  padding: 2.5rem;
-  border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  width: 100%;
-  max-width: 400px;
+/* Acentos cyan → azul en modo claro */
+body.light .accent-text,
+body.light .accent-dot {
+  color: #2563EB !important;
+}
+body.light .accent-dot {
+  background-color: #2563EB !important;
+}
+body.light .accent-border {
+  border-color: #2563EB !important;
 }
 
-.card h2 {
-  color: #333;
-  margin-bottom: 1.5rem;
-  text-align: center;
+/* Glow effects cyan → azul en modo claro */
+body.light .dark-mode-glow {
+  background-color: rgba(37,99,235,0.05) !important;
 }
 
-.form-group {
-  margin-bottom: 1rem;
+/* Hero glow en modo claro */
+body.light .hero-glow {
+  background: radial-gradient(ellipse at 60% 50%, rgba(37,99,235,0.06) 0%, transparent 70%) !important;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: #555;
-  font-weight: 500;
+/* gradient-text en modo claro: usar azul en vez de cyan */
+body.light .gradient-text {
+  background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
 }
 
-.form-group input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.3s;
+/* glow en modo claro */
+body.light .glow-cyan {
+  box-shadow: 0 0 40px rgba(37,99,235,0.1) !important;
 }
 
-.form-group input:focus {
-  outline: none;
-  border-color: #667eea;
+body.light .hero-glow {
+  background: radial-gradient(ellipse at 60% 50%, rgba(37,99,235,0.06) 0%, transparent 70%) !important;
 }
 
-
-.link {
-  text-align: center;
-  margin-top: 1rem;
-  color: #666;
+/* Fondo del navbar en modo claro scrolled */
+body.light header[class*="bg-[#0b1020]"] {
+  background-color: rgba(255,255,255,0.9) !important;
 }
 
-.link a {
-  color: #667eea;
-  text-decoration: none;
-  font-weight: 600;
+/* Menú móvil en modo claro */
+body.light div[class*="bg-[#0b1020]/95"] {
+  background-color: rgba(255,255,255,0.95) !important;
+}
+body.light div[class*="border-white/10"] {
+  border-color: #E2E8F0 !important;
+}
+body.light div[class*="border-white/5"] {
+  border-color: #F1F5F9 !important;
 }
 
-.link a:hover {
-  text-decoration: underline;
+/* Footer border en modo claro */
+body.light div[class*="border-white/5"],
+body.light div[class*="border-white/10"] {
+  border-color: #E2E8F0 !important;
 }
 
-.error {
-  color: #e74c3c;
-  text-align: center;
-  margin-bottom: 1rem;
-  padding: 0.5rem;
-  background: #fdf2f2;
-  border-radius: 8px;
+/* Form inputs en AuthModal en modo claro */
+body.light input {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+body.light input::placeholder {
+  color: #94A3B8 !important;
 }
 
-.success {
-  color: #27ae60;
-  text-align: center;
-  margin-bottom: 1rem;
-  padding: 0.5rem;
-  background: #f0fdf4;
-  border-radius: 8px;
+/* AuthModal backdrop en modo claro */
+body.light div[class*="bg-black/70"] {
+  background-color: rgba(15,23,42,0.5) !important;
+}
+body.light div[class*="bg-[#0f172a]"] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
 }
 
-/* Portfolio Styles */
-.portfolio-card {
-  background: white;
-  padding: 3rem;
-  border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  text-align: center;
-  max-width: 500px;
-  width: 100%;
+/* ── Fondos hardcodeados oscuros → claros en modo claro ── */
+
+/* Secciones de landing (Portfolio, Technologies, Contact, Blog) */
+body.light section[class*="bg-"][class*="0b1020"],
+body.light section[class*="bg-"][class*="0d1526"] {
+  background-color: #F8FAFC !important;
 }
 
-.avatar {
-  width: 120px;
-  height: 120px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1.5rem;
-  color: white;
-  font-size: 3rem;
-  font-weight: bold;
+/* Divs con fondo oscuro (Hero cards, BlogPost, etc.) */
+body.light div[class*="bg-"][class*="0b1020"],
+body.light div[class*="bg-"][class*="0d1526"],
+body.light div[class*="bg-"][class*="0f172a"] {
+  background-color: #FFFFFF !important;
 }
 
-.portfolio-card h2 {
-  color: #333;
-  margin-bottom: 0.5rem;
-  font-size: 1.75rem;
+/* Override especial para gradientes overlay en Blog cards */
+body.light div[class*="from-[#0b1020]"] {
+  background: linear-gradient(to top, #F8FAFC, transparent) !important;
 }
 
-.portfolio-card .email {
-  color: #666;
-  margin-bottom: 1.5rem;
+/* Modales (AuthModal, ProjectsAdmin, PostsAdmin) */
+body.light div[class*="bg-"][class*="0f172a"] {
+  border-color: #E2E8F0 !important;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 2rem;
+/* Dashboard - en modo claro también va claro */
+body.light aside[class*="bg-"][class*="0d1526"] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+body.light div[class*="bg-"][class*="0b1020"] {
+  background-color: #F8FAFC !important;
+}
+body.light header[class*="bg-"][class*="0b1020"] {
+  background-color: rgba(255,255,255,0.9) !important;
+  border-color: #E2E8F0 !important;
 }
 
-.stat {
-  padding: 1rem;
-  background: #f8f9fa;
-  border-radius: 12px;
+/* Glow/blur effects cyan → azul */
+body.light div[class*="bg-cyan-500/5"] {
+  background-color: rgba(37,99,235,0.05) !important;
+}
+body.light div[class*="bg-cyan-500/10"] {
+  background-color: rgba(37,99,235,0.08) !important;
 }
 
-.stat-value {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #667eea;
+/* Gradient overlays en blog cards */
+body.light div[class*="from-[#0b1020]"] {
+  background-image: linear-gradient(to top, #F8FAFC, transparent) !important;
 }
 
-.stat-label {
-  font-size: 0.875rem;
-  color: #666;
-  margin-top: 0.25rem;
+/* Cyan text accents en modo claro */
+body.light span[class*="text-cyan-400"],
+body.light div[class*="text-cyan-400"] {
+  color: #2563EB !important;
+}
+body.light span[class*="bg-cyan-400"] {
+  background-color: #2563EB !important;
+}
+body.light span[class*="border-cyan-400"] {
+  border-color: #2563EB !important;
+}
+
+/* Green pulse dot */
+body.light span[class*="bg-green-400"] {
+  background-color: #22c55e !important;
+}
+
+/* Menú móvil y bordes */
+body.light div[class*="border-white/5"],
+body.light div[class*="border-white/10"] {
+  border-color: #E2E8F0 !important;
+}
+body.light div[class*="bg-white/5"] {
+  background-color: #F1F5F9 !important;
+}
+body.light div[class*="bg-white/10"] {
+  background-color: #F1F5F9 !important;
+}
+
+/* Auth modal backdrop */
+body.light div[class*="bg-black/70"] {
+  background-color: rgba(15,23,42,0.4) !important;
+}
+
+/* Inputs en modo claro */
+body.light input,
+body.light textarea {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+body.light input::placeholder,
+body.light textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* BlogPost loading y notFound screens */
+body.light .min-h-screen[class*="bg-"][class*="0b1020"] {
+  background-color: #F8FAFC !important;
 }
